@@ -85,3 +85,21 @@ def test_merge_step_builds_per_source_trim_args(tmp_path):
     assert mergeStep._buildTrimArgs(mergeStep._videoPath) == (["-ss", "3.0"], ["-t", "30"])
     assert mergeStep._buildTrimArgs(mergeStep._audioPath) == (["-ss", "0.5"], ["-t", "30"])
 
+
+
+def test_progress_follows_downloaded_size_across_streams(tmp_path):
+    from app.models.task import TaskStatus
+    from yt_dlp_pack.task import YouTubeResourceStep, YouTubeTask
+
+    task = YouTubeTask(name="片.mp4", url="https://www.youtube.com/watch?v=x", outputFolder=tmp_path)
+    task.updateSteps()
+    video, audio = (next(s for s in task.steps if isinstance(s, YouTubeResourceStep) and s.role == role)
+                    for role in ("video", "audio"))
+    video.fileSize, audio.fileSize = 75 * 1024 ** 2, 4 * 1024 ** 2
+    video.status, video.progress, video.receivedBytes = TaskStatus.RUNNING, 60, 45 * 1024 ** 2
+
+    progress, _, receivedBytes = task.currentSnapshot()
+
+    # 视频流占了绝大部分大小，下载到 60% 时整个任务约为 45 / 79 ≈ 57%
+    assert receivedBytes == 45 * 1024 ** 2
+    assert 55 < progress < 58

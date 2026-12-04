@@ -77,8 +77,17 @@ def probeFormats(url: str) -> dict:
     loadYtDlpToPath()
     yt_dlp = importlib.import_module("yt_dlp")
     opts = buildYtDlpOptions()
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        return ydl.extract_info(url, download=False)
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            return ydl.extract_info(url, download=False)
+    except yt_dlp.utils.DownloadError as e:
+        # 带登录 Cookie 时 YouTube 可能下发 JS 挑战求解器尚不支持的播放器，只剩图片格式；不带 Cookie 通常仍能取到
+        if "cookiefile" not in opts or "requested format is not available" not in str(e).lower():
+            raise
+        logger.warning("带 Cookie 只取到图片格式，改为不带 Cookie 重试 {}", url)
+        del opts["cookiefile"]
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            return ydl.extract_info(url, download=False)
 
 
 def probePlaylist(url: str) -> list[dict]:
@@ -320,15 +329,15 @@ class YouTubeTask(Task):
         ]
         if not downloadSteps:
             return 0.0, 0, 0
-        completedCount = sum(1 for s in downloadSteps if s.status == TaskStatus.COMPLETED)
-        currentStep = next((s for s in downloadSteps if s.status == TaskStatus.RUNNING), None)
-        totalCount = len(downloadSteps)
-        if currentStep:
-            progress = (completedCount * 100 + currentStep.progress) / totalCount
-            speed = currentStep.speed
-        else:
-            progress = completedCount * 100 / totalCount if totalCount else 0
-            speed = 0
+        # 按大小加权：视频流往往占九成以上，按步骤数平分会让进度和已下载字节对不上。
+        # 合并等没有大小的步骤各占总大小的 1%，避免下载完但仍在合并时显示 100%。
+        sizes = [max(getattr(s, "fileSize", 0), 0) for s in downloadSteps]
+        totalSize = sum(sizes)
+        weights = [size or max(totalSize // 100, 1) for size in sizes]
+        done = sum(w * (100 if s.status == TaskStatus.COMPLETED else s.progress)
+                   for s, w in zip(downloadSteps, weights))
+        progress = done / sum(weights)
+        speed = sum(s.speed for s in downloadSteps if s.status == TaskStatus.RUNNING)
         receivedBytes = sum(s.receivedBytes for s in downloadSteps)
         return progress, speed, receivedBytes
 

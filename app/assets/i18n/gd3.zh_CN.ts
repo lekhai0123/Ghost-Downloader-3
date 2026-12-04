@@ -1479,73 +1479,111 @@ http://example.com/{mp4,mkv}/video</source>
 <context>
     <name>DraftWindow</name>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="54"/>
-        <location filename="../../view/windows/draft_window.py" line="87"/>
+        <location filename="../../view/windows/draft_window.py" line="69"/>
+        <location filename="../../view/windows/draft_window.py" line="105"/>
         <source>新的下载</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="66"/>
+        <location filename="../../view/windows/draft_window.py" line="82"/>
         <source>保存到</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="67"/>
+        <location filename="../../view/windows/draft_window.py" line="83"/>
         <source>默认</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="69"/>
+        <location filename="../../view/windows/draft_window.py" line="85"/>
         <source>连接数</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="74"/>
+        <location filename="../../view/windows/draft_window.py" line="90"/>
+        <source>更改默认文件夹</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="91"/>
+        <location filename="../../view/windows/draft_window.py" line="319"/>
         <source>取消</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="75"/>
+        <location filename="../../view/windows/draft_window.py" line="92"/>
         <source>稍后下载</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="76"/>
+        <location filename="../../view/windows/draft_window.py" line="93"/>
         <source>开始下载</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="98"/>
+        <location filename="../../view/windows/draft_window.py" line="132"/>
+        <source>下载选项</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="229"/>
         <source>大小未知</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="105"/>
+        <location filename="../../view/windows/draft_window.py" line="294"/>
+        <source>请输入完整的文件夹路径</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="316"/>
+        <source>文件夹不存在</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="316"/>
+        <source>{0}
+
+是否新建这个文件夹？</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="318"/>
+        <source>新建文件夹</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="325"/>
+        <source>选择默认下载文件夹</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../view/windows/draft_window.py" line="120"/>
         <source>支持断点续传</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="107"/>
+        <location filename="../../view/windows/draft_window.py" line="122"/>
         <source>不支持断点续传</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="111"/>
+        <location filename="../../view/windows/draft_window.py" line="126"/>
         <source>复制下载链接</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="193"/>
+        <location filename="../../view/windows/draft_window.py" line="280"/>
         <source>空间不足：需要 {0}，可用 {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="197"/>
+        <location filename="../../view/windows/draft_window.py" line="284"/>
         <source>可用空间 {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/draft_window.py" line="204"/>
+        <location filename="../../view/windows/draft_window.py" line="291"/>
         <source>请选择保存位置</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4824,12 +4862,12 @@ http://example.com/{mp4,mkv}/video</source>
 <context>
     <name>SpeedGraph</name>
     <message>
-        <location filename="../../view/components/glass.py" line="367"/>
+        <location filename="../../view/components/glass.py" line="370"/>
         <source>最近 1 分钟</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/components/glass.py" line="371"/>
+        <location filename="../../view/components/glass.py" line="374"/>
         <source>峰值 {0}/s</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6033,15 +6071,14 @@ http://example.com/{mp4,mkv}/video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="90"/>
-        <location filename="../../view/windows/task_window.py" line="327"/>
+        <location filename="../../view/windows/task_window.py" line="328"/>
         <source>隐藏详情</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../view/windows/task_window.py" line="91"/>
-        <location filename="../../view/windows/task_window.py" line="333"/>
-        <location filename="../../view/windows/task_window.py" line="335"/>
+        <location filename="../../view/windows/task_window.py" line="334"/>
+        <location filename="../../view/windows/task_window.py" line="336"/>
         <source>取消下载</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6056,92 +6093,93 @@ http://example.com/{mp4,mkv}/video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="228"/>
+        <location filename="../../view/windows/task_window.py" line="229"/>
         <source>剩余 {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="231"/>
+        <location filename="../../view/windows/task_window.py" line="232"/>
         <source>正在计算剩余时间</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="241"/>
+        <location filename="../../view/windows/task_window.py" line="242"/>
         <source>未知</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="246"/>
+        <location filename="../../view/windows/task_window.py" line="247"/>
         <source>是</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="246"/>
+        <location filename="../../view/windows/task_window.py" line="247"/>
         <source>否</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="252"/>
+        <location filename="../../view/windows/task_window.py" line="253"/>
         <source>打开文件</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="256"/>
+        <location filename="../../view/windows/task_window.py" line="257"/>
         <source>重试</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="260"/>
+        <location filename="../../view/windows/task_window.py" line="261"/>
         <source>暂停</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="264"/>
+        <location filename="../../view/windows/task_window.py" line="265"/>
         <source>继续</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="289"/>
+        <location filename="../../view/windows/task_window.py" line="290"/>
         <source>正在接收数据</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="291"/>
+        <location filename="../../view/windows/task_window.py" line="292"/>
         <source>下载完成</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="293"/>
+        <location filename="../../view/windows/task_window.py" line="294"/>
         <source>下载失败</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="295"/>
+        <location filename="../../view/windows/task_window.py" line="296"/>
         <source>已暂停</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="296"/>
+        <location filename="../../view/windows/task_window.py" line="297"/>
         <source>等待中</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="327"/>
+        <location filename="../../view/windows/task_window.py" line="90"/>
+        <location filename="../../view/windows/task_window.py" line="328"/>
         <source>显示详情</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="333"/>
+        <location filename="../../view/windows/task_window.py" line="334"/>
         <source>确定要取消下载这个文件吗？</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="336"/>
+        <location filename="../../view/windows/task_window.py" line="337"/>
         <source>继续下载</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../view/windows/task_window.py" line="338"/>
+        <location filename="../../view/windows/task_window.py" line="339"/>
         <source>同时删除已下载的部分</source>
         <translation type="unfinished"></translation>
     </message>

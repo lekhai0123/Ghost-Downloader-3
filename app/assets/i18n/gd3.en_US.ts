@@ -6554,6 +6554,38 @@ For manual import: Open YouTube and log in, press F12 to open Developer Tools, g
   <context>
     <name>DraftWindow</name>
     <message>
+      <source>请输入完整的文件夹路径</source>
+      <translation>Enter a full folder path</translation>
+    </message>
+    <message>
+      <source>文件夹不存在</source>
+      <translation>Folder doesn't exist</translation>
+    </message>
+    <message>
+      <source>{0}
+
+是否新建这个文件夹？</source>
+      <translation>{0}
+
+Create this folder?</translation>
+    </message>
+    <message>
+      <source>新建文件夹</source>
+      <translation>Create folder</translation>
+    </message>
+    <message>
+      <source>更改默认文件夹</source>
+      <translation>Change default folder</translation>
+    </message>
+    <message>
+      <source>选择默认下载文件夹</source>
+      <translation>Choose default download folder</translation>
+    </message>
+    <message>
+      <source>下载选项</source>
+      <translation>Download options</translation>
+    </message>
+    <message>
       <source>新的下载</source>
       <translation>New download</translation>
     </message>

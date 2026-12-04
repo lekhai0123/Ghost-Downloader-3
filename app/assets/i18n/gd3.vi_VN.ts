@@ -6553,6 +6553,38 @@ Nếu muốn nhập thủ công: Mở YouTube và đăng nhập, nhấn F12 mở
   <context>
     <name>DraftWindow</name>
     <message>
+      <source>请输入完整的文件夹路径</source>
+      <translation>Hãy nhập đường dẫn thư mục đầy đủ</translation>
+    </message>
+    <message>
+      <source>文件夹不存在</source>
+      <translation>Thư mục chưa tồn tại</translation>
+    </message>
+    <message>
+      <source>{0}
+
+是否新建这个文件夹？</source>
+      <translation>{0}
+
+Tạo thư mục này?</translation>
+    </message>
+    <message>
+      <source>新建文件夹</source>
+      <translation>Tạo thư mục</translation>
+    </message>
+    <message>
+      <source>更改默认文件夹</source>
+      <translation>Đổi thư mục mặc định</translation>
+    </message>
+    <message>
+      <source>选择默认下载文件夹</source>
+      <translation>Chọn thư mục tải xuống mặc định</translation>
+    </message>
+    <message>
+      <source>下载选项</source>
+      <translation>Tùy chọn tải</translation>
+    </message>
+    <message>
       <source>新的下载</source>
       <translation>Tải tệp mới</translation>
     </message>

@@ -155,7 +155,7 @@ def startApp(application: Application, primaryInstance: PrimaryInstance, isSilen
             task = tasks[0]
             if (draft := draftWindows.get(task.taskId)) is None:
                 from app.view.windows.draft_window import DraftWindow
-                draft = DraftWindow(task, taskService)
+                draft = DraftWindow(task, taskService, featureService)
                 draftWindows[task.taskId] = draft
                 draft.destroyed.connect(lambda: draftWindows.pop(task.taskId, None))
             from app.platform.desktop import raiseWindow

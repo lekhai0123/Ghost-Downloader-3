@@ -11,6 +11,7 @@ from qfluentwidgets import (
 )
 
 from app.format import toReadableSize
+from app.i18n import toLocalizedError
 from app.models.task import TaskStatus
 from app.platform.desktop import openFile, revealInFolder
 from app.view.components.glass import (
@@ -198,7 +199,7 @@ class TaskWindow(GlassWindow):
         self.minimizeButton.clicked.connect(self.showMinimized)
         self.closeButton.clicked.connect(self.close)
         self.detailsButton.clicked.connect(self._onDetailsClicked)
-        self.folderButton.clicked.connect(lambda: revealInFolder(self._task.outputPath))
+        self.folderButton.clicked.connect(self._onFolderClicked)
         self.cancelButton.clicked.connect(self._onCancelClicked)
         self.toggleButton.clicked.connect(self._onToggleClicked)
         self.frameTimer.timeout.connect(self._onFrameTimeout)
@@ -213,6 +214,7 @@ class TaskWindow(GlassWindow):
         status = task.status
         progress, speed, received = task.currentSnapshot()
         isRunning = status == TaskStatus.RUNNING
+        isFailed = status == TaskStatus.FAILED
         isCompleted = status == TaskStatus.COMPLETED
         hasSize = task.fileSize > 0
         if isCompleted:
@@ -230,12 +232,24 @@ class TaskWindow(GlassWindow):
                 toRemainingText(int((task.fileSize - received) / speed))))
         elif isRunning:
             self.remainingLabel.setText(self.tr("正在计算剩余时间"))
+        elif isFailed and task.lastError:
+            # 失败原因可能很长，完整内容放在提示里
+            reason = toLocalizedError(task.lastError)
+            self.remainingLabel.setText(self.remainingLabel.fontMetrics().elidedText(
+                reason, Qt.TextElideMode.ElideRight, 340))
+            self.remainingLabel.setToolTip(reason)
         else:
             self.remainingLabel.setText(self._toStatusText())
+        if not isFailed:
+            self.remainingLabel.setToolTip("")
         self.badge.setStatus(self._toStatusText(), self._toStatusColor())
 
         isPaused = status in {TaskStatus.PAUSED, TaskStatus.WAITING}
-        self.progressBar.setValue(progress if hasSize or isCompleted else None)
+        if isFailed:
+            # 失败时整条显示为红色，不再停留在不确定进度的液滴或半途的进度
+            self.progressBar.setValue(100, isAnimated=False)
+        else:
+            self.progressBar.setValue(progress if hasSize or isCompleted else None, isAnimated=isRunning)
         self.progressBar.setStatus(isPaused, status == TaskStatus.FAILED)
         self.speedGraph.isPaused = isPaused
 
@@ -343,11 +357,19 @@ class TaskWindow(GlassWindow):
             self._taskService.delete(self._task, deleteFiles.isChecked())
         dialog.deleteLater()
 
+    def _onFolderClicked(self) -> None:
+        revealInFolder(self._task.outputPath)
+        # 下载完成后窗口已完成使命；下载中打开文件夹时还要继续看进度
+        if self._task.status == TaskStatus.COMPLETED:
+            self.close()
+
     def _onToggleClicked(self) -> None:
         task = self._task
         if task.status == TaskStatus.COMPLETED:
             openFile(task.outputPath)
-        elif task.status == TaskStatus.RUNNING:
+            self.close()
+            return
+        if task.status == TaskStatus.RUNNING:
             self._taskService.pause(task)
         else:
             self._taskService.start(task)

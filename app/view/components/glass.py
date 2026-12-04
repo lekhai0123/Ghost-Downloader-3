@@ -265,8 +265,11 @@ class LiquidProgressBar(QWidget):
         self.isError = False
         self.setFixedHeight(14)
 
-    def setValue(self, value: float | None) -> None:
+    def setValue(self, value: float | None, isAnimated: bool = True) -> None:
+        """isAnimated 为 False 时直接跳到目标值，否则动画时钟停下后进度条会停在半途。"""
         self._target = value
+        if not isAnimated and value is not None:
+            self._shown = value
         self.update()
 
     def setPhase(self, phase: float) -> None:
